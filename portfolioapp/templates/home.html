@@ -1,0 +1,273 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Ambika Kumari</title>
+    <link rel="icon" type="image/x-icon" href="./images/favicon.jp">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar" class="flex s-around bg-color">
+        <div class="left-nav">
+            <h2 class="t-white">Portfolio</h2>
+        </div>
+        <div class="right-nav">
+            <ul class="flex">
+                <li><a href="#home" class="t-white roboto">Home <i class="fa-solid fa-house"></i></a></li>
+                <li><a href="#about" class="t-white roboto">About <i class="fa-solid fa-user"></i></a></li>
+                <li><a href="#skills" class="t-white roboto">Skills <i class="fa-solid fa-cogs"></i></a></li>
+                <li><a href="#projects" class="t-white roboto">Projects <i class="fa-solid fa-briefcase"></i></a></li>
+                <li><a href="#contact" class="t-white roboto">Contact <i class="fa-solid fa-envelope"></i></a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="flex s-around sw-80 m-auto">
+        <div class="home-left flex items-center">
+            <div class="home-content">
+                <h6 class="home-hi poppinss">Hi, I am</h6>
+                <h1 class="t-white">Ambika Kumari</h1>
+                <h4 class="poppinss">Software Engineer</h4>
+                <div class="home-buttons">
+                    <a href="{% static 'pdf/django.pdf' %}" target="_blank">
+                        <button class="btn poppins">Resume <i class="fa-solid fa-download"></i></button>
+                    </a>
+                    <a class="btn live poppins" id="hireme" href="#contact">Let's Talk <i class="fa-solid fa-comment"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="home-right flex s-center items-center">
+            <div class="circle flex s-center items-center" id="mainImage">
+                <img src="{% static 'images/ambika.jpg' %}" alt="Ambika Kumari - Software Engineer">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="section-header">
+            <h1>About Me</h1>
+        </div>
+        <div class="about-container flex">
+            <div class="about-image">
+                <img src="{% static 'images/ambika1.jpg' %}" alt="Ambika Kumari">
+            </div>
+            <div class="about-content">
+                <h2>I'm Ambika Kumari</h2>
+                <h4>Software Engineer</h4>
+                <p>
+                    Passionate Software Engineer with a strong foundation in full-stack development, 
+                    problem-solving, and building scalable applications. Experienced in working with 
+                    modern web technologies, databases, and cloud platforms. I enjoy creating 
+                    innovative solutions that make an impact and continuously learning new skills 
+                    to stay ahead in the tech world.
+                </p>
+                <div class="about-buttons">
+                    <a href="{% static 'pdf/Ambika_Kumari_Resume.pdf' %}" target="_blank">
+                        <button class="btn poppins">Resume <i class="fa-solid fa-file-pdf"></i></button>
+                    </a>
+                    <a class="btn live poppins" href="#contact">Hire Me <i class="fa-solid fa-handshake"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="section-header">
+            <h1>Skills</h1>
+        </div>
+        <div class="services-container flex">
+            <div class="skills-image">
+                <img src="{% static 'images/pro.png' %}" alt="Programming Skills">
+            </div>
+            <div class="skillss-container">
+                <div class="java bar">
+                    <div class="skill-info">
+                        <span>Core Java</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress java-progress"></div>
+                    </div>
+                </div>
+                <div class="python bar">
+                    <div class="skill-info">
+                        <span>Python</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress python-progress"></div>
+                    </div>
+                </div>
+                <div class="javascript bar">
+                    <div class="skill-info">
+                        <span>JavaScript</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress javascript-progress"></div>
+                    </div>
+                </div>
+                <div class="react bar">
+                    <div class="skill-info">
+                        <span>React</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress react-progress"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="section-header">
+            <h1>Projects</h1>
+        </div>
+        <div class="projects-container flex">
+            <div class="project">
+                <div class="project-icon">
+                    <i class="fa-brands fa-amazon"></i>
+                </div>
+                <h2>Amazon Clone</h2>
+                <p>A fully functional e-commerce web application built with modern technologies. Features include user authentication, product catalog, shopping cart functionality.</p>
+                <p>Built using React.js, Node.js, MongoDB, and integrated with payment systems for a complete shopping experience.</p>
+                <div class="tech-stack">
+                    <span class="tech">React</span>
+                    <span class="tech">Node.js</span>
+                    <span class="tech">MongoDB</span>
+                </div>
+                <div class="buttons">
+                    <a href="#" target="_blank" class="btn">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="#" target="_blank" class="btn live">
+                        <i class="fa-solid fa-external-link-alt"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+            
+            <div class="project">
+                <div class="project-icon">
+                    <i class="fa-solid fa-code"></i>
+                </div>
+                <h2>Portfolio Website</h2>
+                <p>A modern, responsive portfolio website showcasing my skills and projects. Built with clean code and modern design principles.</p>
+                <p>Features smooth animations, responsive design, and optimized performance across all devices and browsers.</p>
+                <div class="tech-stack">
+                    <span class="tech">HTML5</span>
+                    <span class="tech">CSS3</span>
+                    <span class="tech">Django</span>
+                </div>
+                <div class="buttons">
+                    <a href="#" target="_blank" class="btn">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                    <a href="#" target="_blank" class="btn live">
+                        <i class="fa-solid fa-external-link-alt"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-header">
+            <h1>Contact Me</h1>
+            <p class="section-subtitle">Let's work together to bring your ideas to life</p>
+        </div>
+        <div class="contact-container flex">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Email</h4>
+                        <p>ambikakumari@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Phone</h4>
+                        <p>+91 9334311934</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-map-marker-alt"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>Location</h4>
+                        <p>Chennai, Tamil Nadu, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <form method="post" action="{% url 'contact' %}" class="contact-form">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Enter Your Name" required>
+                    <i class="fa-solid fa-user form-icon"></i>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Enter Your Email" required>
+                    <i class="fa-solid fa-envelope form-icon"></i>
+                </div>
+                <div class="form-group">
+                    <input type="tel" name="number" placeholder="Enter Your Phone" required>
+                    <i class="fa-solid fa-phone form-icon"></i>
+                </div>
+                <div class="form-group">
+                    <textarea name="content" placeholder="Enter Your Message" required></textarea>
+                    <i class="fa-solid fa-comment form-icon"></i>
+                </div>
+                <button type="submit" class="btn submit-btn">
+                    <i class="fa-solid fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-nav">
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-socials">
+                <ul class="socials">
+                    <li><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
+                    <li><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+                    <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 All Rights Reserved - <span>Ambika Kumari</span></p>
+        </div>
+    </footer>
+</body>
+</html>
