@@ -5,269 +5,717 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - Ambika Kumari</title>
-    <link rel="icon" type="image/x-icon" href="./images/favicon.jp">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <meta name="description" content="Portfolio of Ambika Kumari — B.Tech CSE (AI) undergraduate at GITA, Python & Django Full-Stack Developer, and AI/ML Intern.">
+    <title>Ambika Kumari | Python, Django &amp; AI Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23818cf8'/%3E%3Cstop offset='100%25' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23070913'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='28' fill='url(%23g)'%3EAK%3C/text%3E%3C/svg%3E">
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <!-- FontAwesome CDN -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
-<body>
+<body data-scroll-to="{{ scroll_to|default:'' }}">
+    <!-- Ambient Background Layers -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="ambient-glow glow-indigo" aria-hidden="true"></div>
+    <div class="ambient-glow glow-cyan" aria-hidden="true"></div>
+
     <!-- Navbar -->
-    <nav id="navbar" class="flex s-around bg-color">
-        <div class="left-nav">
-            <h2 class="t-white">Portfolio</h2>
-        </div>
-        <div class="right-nav">
-            <ul class="flex">
-                <li><a href="#home" class="t-white roboto">Home <i class="fa-solid fa-house"></i></a></li>
-                <li><a href="#about" class="t-white roboto">About <i class="fa-solid fa-user"></i></a></li>
-                <li><a href="#skills" class="t-white roboto">Skills <i class="fa-solid fa-cogs"></i></a></li>
-                <li><a href="#projects" class="t-white roboto">Projects <i class="fa-solid fa-briefcase"></i></a></li>
-                <li><a href="#contact" class="t-white roboto">Contact <i class="fa-solid fa-envelope"></i></a></li>
-            </ul>
-        </div>
-    </nav>
+    <header id="navbar" class="glass-nav">
+        <div class="nav-inner">
+            <a href="#home" class="brand" aria-label="Ambika Kumari Home">
+                <span class="brand-mark">AK</span>
+                <span class="brand-text">Ambika<span>.</span></span>
+            </a>
 
-    <!-- Home Section -->
-    <section id="home" class="flex s-around sw-80 m-auto">
-        <div class="home-left flex items-center">
-            <div class="home-content">
-                <h6 class="home-hi poppinss">Hi, I am</h6>
-                <h1 class="t-white">Ambika Kumari</h1>
-                <h4 class="poppinss">Software Engineer</h4>
-                <div class="home-buttons">
-                    <a href="{% static 'pdf/django.pdf' %}" target="_blank">
-                        <button class="btn poppins">Resume <i class="fa-solid fa-download"></i></button>
-                    </a>
-                    <a class="btn live poppins" id="hireme" href="#contact">Let's Talk <i class="fa-solid fa-comment"></i></a>
-                </div>
-            </div>
-        </div>
-        <div class="home-right flex s-center items-center">
-            <div class="circle flex s-center items-center" id="mainImage">
-                <img src="{% static 'images/ambika.jpg' %}" alt="Ambika Kumari - Software Engineer">
-            </div>
-        </div>
-    </section>
+            <button
+                id="nav-toggle"
+                class="nav-toggle"
+                type="button"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="nav-menu"
+            >
+                <i class="fa-solid fa-bars"></i>
+            </button>
 
-    <!-- About Section -->
-    <section id="about">
-        <div class="section-header">
-            <h1>About Me</h1>
+            <nav id="nav-menu" class="right-nav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#experience" class="nav-link">Experience</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+                <a href="{% static 'pdf/Ambika_Kumari_Resume.pdf' %}" target="_blank" rel="noopener noreferrer" class="nav-cta">
+                    Resume <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </nav>
         </div>
-        <div class="about-container flex">
-            <div class="about-image">
-                <img src="{% static 'images/ambika1.jpg' %}" alt="Ambika Kumari">
-            </div>
-            <div class="about-content">
-                <h2>I'm Ambika Kumari</h2>
-                <h4>Software Engineer</h4>
-                <p>
-                    Passionate Software Engineer with a strong foundation in full-stack development, 
-                    problem-solving, and building scalable applications. Experienced in working with 
-                    modern web technologies, databases, and cloud platforms. I enjoy creating 
-                    innovative solutions that make an impact and continuously learning new skills 
-                    to stay ahead in the tech world.
-                </p>
-                <div class="about-buttons">
-                    <a href="{% static 'pdf/Ambika_Kumari_Resume.pdf' %}" target="_blank">
-                        <button class="btn poppins">Resume <i class="fa-solid fa-file-pdf"></i></button>
-                    </a>
-                    <a class="btn live poppins" href="#contact">Hire Me <i class="fa-solid fa-handshake"></i></a>
-                </div>
-            </div>
-        </div>
-    </section>
+    </header>
 
-    <!-- Skills Section -->
-    <section id="skills">
-        <div class="section-header">
-            <h1>Skills</h1>
-        </div>
-        <div class="services-container flex">
-            <div class="skills-image">
-                <img src="{% static 'images/pro.png' %}" alt="Programming Skills">
-            </div>
-            <div class="skillss-container">
-                <div class="java bar">
-                    <div class="skill-info">
-                        <span>Core Java</span>
-                        <span>90%</span>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="status-pill">
+                        <span class="status-dot"></span>
+                        Open to Software, Django &amp; AI/ML Opportunities
                     </div>
-                    <div class="progress-bar">
-                        <div class="progress java-progress"></div>
+                    <p class="hero-eyebrow">Hi, I am</p>
+                    <h1 class="hero-title">Ambika Kumari</h1>
+                    <h2 class="hero-role">
+                        CSE (AI) Undergraduate <span class="divider">&middot;</span> Python, Django &amp; AI/ML Developer
+                    </h2>
+                    <p class="hero-summary">
+                        Computer Science &amp; Engineering (AI) student at GITA, Bhubaneswar with hands-on
+                        experience building RBAC web platforms, Django + SQLite applications, REST APIs, and
+                        foundational Machine Learning workflows.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="{% static 'pdf/Ambika_Kumari_Resume.pdf' %}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                            <i class="fa-solid fa-file-arrow-down"></i> Download Resume
+                        </a>
+                        <a href="#contact" class="btn btn-glass">
+                            <i class="fa-regular fa-paper-plane"></i> Let's Talk
+                        </a>
+                        <a href="https://github.com/Ambika-kumari-2004" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-icon" aria-label="GitHub Profile">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/ambika-kumari-93500435b" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-icon" aria-label="LinkedIn Profile">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <span class="metric-value">8.10</span>
+                            <span class="metric-label">B.Tech CGPA</span>
+                        </div>
+                        <div class="metric-sep"></div>
+                        <div class="metric-item">
+                            <span class="metric-value">4</span>
+                            <span class="metric-label">Internships &amp; Training</span>
+                        </div>
+                        <div class="metric-sep"></div>
+                        <div class="metric-item">
+                            <span class="metric-value">4</span>
+                            <span class="metric-label">Verified Certificates</span>
+                        </div>
                     </div>
                 </div>
-                <div class="python bar">
-                    <div class="skill-info">
-                        <span>Python</span>
-                        <span>85%</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="progress python-progress"></div>
-                    </div>
-                </div>
-                <div class="javascript bar">
-                    <div class="skill-info">
-                        <span>JavaScript</span>
-                        <span>80%</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="progress javascript-progress"></div>
-                    </div>
-                </div>
-                <div class="react bar">
-                    <div class="skill-info">
-                        <span>React</span>
-                        <span>75%</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div class="progress react-progress"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="projects">
-        <div class="section-header">
-            <h1>Projects</h1>
-        </div>
-        <div class="projects-container flex">
-            <div class="project">
-                <div class="project-icon">
-                    <i class="fa-brands fa-amazon"></i>
-                </div>
-                <h2>Amazon Clone</h2>
-                <p>A fully functional e-commerce web application built with modern technologies. Features include user authentication, product catalog, shopping cart functionality.</p>
-                <p>Built using React.js, Node.js, MongoDB, and integrated with payment systems for a complete shopping experience.</p>
-                <div class="tech-stack">
-                    <span class="tech">React</span>
-                    <span class="tech">Node.js</span>
-                    <span class="tech">MongoDB</span>
-                </div>
-                <div class="buttons">
-                    <a href="#" target="_blank" class="btn">
-                        <i class="fa-brands fa-github"></i> GitHub
-                    </a>
-                    <a href="#" target="_blank" class="btn live">
-                        <i class="fa-solid fa-external-link-alt"></i> Live Demo
-                    </a>
+                <div class="hero-visual">
+                    <div class="portrait-frame">
+                        <div class="portrait-ring" aria-hidden="true"></div>
+                        <div class="portrait-circle">
+                            <img src="{% static 'images/ambika.jpg' %}" alt="Ambika Kumari - CSE (AI) and Full-Stack Developer">
+                        </div>
+                        <div class="float-badge badge-top glass-card">
+                            <i class="fa-brands fa-python"></i>
+                            <div>
+                                <strong>Python &amp; Django</strong>
+                                <span>REST APIs &middot; SQLite</span>
+                            </div>
+                        </div>
+                        <div class="float-badge badge-bottom glass-card">
+                            <i class="fa-solid fa-brain"></i>
+                            <div>
+                                <strong>AI / ML &amp; DSA</strong>
+                                <span>Graphs &middot; Data Analysis</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-            
-            <div class="project">
-                <div class="project-icon">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                <h2>Portfolio Website</h2>
-                <p>A modern, responsive portfolio website showcasing my skills and projects. Built with clean code and modern design principles.</p>
-                <p>Features smooth animations, responsive design, and optimized performance across all devices and browsers.</p>
-                <div class="tech-stack">
-                    <span class="tech">HTML5</span>
-                    <span class="tech">CSS3</span>
-                    <span class="tech">Django</span>
-                </div>
-                <div class="buttons">
-                    <a href="#" target="_blank" class="btn">
-                        <i class="fa-brands fa-github"></i> GitHub
-                    </a>
-                    <a href="#" target="_blank" class="btn live">
-                        <i class="fa-solid fa-external-link-alt"></i> Live Demo
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Contact Section -->
-    <section id="contact">
-        <div class="section-header">
-            <h1>Contact Me</h1>
-            <p class="section-subtitle">Let's work together to bring your ideas to life</p>
-        </div>
-        <div class="contact-container flex">
-            <div class="contact-info">
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fa-solid fa-envelope"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h4>Email</h4>
-                        <p>ambikakumari@gmail.com</p>
-                    </div>
+        <!-- About, Education & Certificates Section -->
+        <section id="about" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">01 / Profile &amp; Education</span>
+                    <h2>About Me</h2>
+                    <p class="section-subtitle">Academic foundation, technical certifications, and engineering background</p>
                 </div>
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fa-solid fa-phone"></i>
+
+                <div class="about-grid">
+                    <div class="about-console glass-card reveal">
+                        <div class="console-header">
+                            <div class="console-dots" aria-hidden="true">
+                                <span class="dot dot-red"></span>
+                                <span class="dot dot-amber"></span>
+                                <span class="dot dot-green"></span>
+                            </div>
+                            <span class="console-filename"><i class="fa-brands fa-python"></i> ambika_profile.py</span>
+                            <span class="console-badge">CSE (AI)</span>
+                        </div>
+                        <pre class="console-code"><code><span class="tok-kw">class</span> <span class="tok-cls">AmbikaKumari</span>:
+    <span class="tok-prop">location</span> <span class="tok-op">=</span> <span class="tok-str">"Bhubaneswar, Odisha"</span>
+    <span class="tok-prop">degree</span>   <span class="tok-op">=</span> <span class="tok-str">"B.Tech CSE (AI) @ GITA"</span>
+    <span class="tok-prop">cgpa</span>     <span class="tok-op">=</span> <span class="tok-num">8.10</span>
+
+    <span class="tok-prop">core_stack</span> <span class="tok-op">=</span> [
+        <span class="tok-str">"Python"</span>, <span class="tok-str">"Django"</span>, <span class="tok-str">"REST APIs"</span>,
+        <span class="tok-str">"SQLite"</span>, <span class="tok-str">"React"</span>, <span class="tok-str">"Machine Learning"</span>,
+    ]
+
+    <span class="tok-prop">experience</span> <span class="tok-op">=</span> [
+        <span class="tok-str">"SAIL / BSL (C&amp;IT Intern)"</span>,
+        <span class="tok-str">"OCAC Training Centre"</span>,
+        <span class="tok-str">"PythonSoft LLP (AI/ML)"</span>,
+        <span class="tok-str">"Internshala (OCAC)"</span>,
+    ]
+
+    <span class="tok-kw">def</span> <span class="tok-fn">status</span>(<span class="tok-self">self</span>) <span class="tok-op">-&gt;</span> <span class="tok-cls">str</span>:
+        <span class="tok-kw">return</span> <span class="tok-str">"Building &amp; open to roles"</span><span class="console-cursor" aria-hidden="true"></span></code></pre>
+                        <div class="console-footer">
+                            <span><i class="fa-solid fa-location-dot"></i> Bhubaneswar, Odisha</span>
+                            <span><i class="fa-solid fa-code-branch"></i> 4 Internships &middot; 4 Certs</span>
+                        </div>
                     </div>
-                    <div class="contact-details">
-                        <h4>Phone</h4>
-                        <p>+91 9334311934</p>
-                    </div>
-                </div>
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <i class="fa-solid fa-map-marker-alt"></i>
-                    </div>
-                    <div class="contact-details">
-                        <h4>Location</h4>
-                        <p>Chennai, Tamil Nadu, India</p>
+
+                    <div class="about-body reveal">
+                        <h3>Building secure full-stack web apps and intelligent data workflows</h3>
+                        <p>
+                            I am pursuing a <strong>B.Tech in Computer Science &amp; Engineering (AI)</strong> at
+                            <strong>Gandhi Institute for Technological Advancement (GITA)</strong> (2023&ndash;2027)
+                            with a current <strong>CGPA of 8.10/10</strong>.
+                        </p>
+                        <p>
+                            Across internships at <strong>SAIL / BSL</strong>, <strong>OCAC Training Centre</strong>,
+                            <strong>PythonSoft LLP</strong>, and <strong>Internshala (OCAC Program)</strong>, I have
+                            developed role-based access control (RBAC) web applications, interactive dashboards with
+                            PDF/Excel reporting, REST API integrations, and Python Machine Learning workflows.
+                        </p>
+
+                        <div class="credential-grid education-grid">
+                            <div class="credential-card glass-card credential-card--wide">
+                                <span class="cred-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                                <div>
+                                    <h4>Gandhi Institute for Technological Advancement (GITA) &middot; 2023&ndash;2027</h4>
+                                    <p>Bachelor of Technology in Computer Science &amp; Engineering (AI) &middot; <strong>CGPA: 8.10/10</strong></p>
+                                </div>
+                            </div>
+                            <div class="credential-card glass-card">
+                                <span class="cred-icon"><i class="fa-solid fa-school"></i></span>
+                                <div>
+                                    <h4>Guru Gobind Singh Public School &middot; 2020&ndash;2022</h4>
+                                    <p>Higher Secondary (Class XII) &middot; <strong>7.4</strong></p>
+                                </div>
+                            </div>
+                            <div class="credential-card glass-card">
+                                <span class="cred-icon"><i class="fa-solid fa-book-open"></i></span>
+                                <div>
+                                    <h4>Guru Gobind Singh Public School &middot; 2019&ndash;2020</h4>
+                                    <p>Secondary Education (Class X) &middot; <strong>8.9</strong></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="cert-strip glass-card">
+                            <h4><i class="fa-solid fa-certificate"></i> Certificates</h4>
+                            <ul class="cert-list">
+                                <li><strong>Introduction to Machine Learning</strong> &mdash; Duke University</li>
+                                <li><strong>Data Structures</strong> &mdash; University of California San Diego</li>
+                                <li><strong>Algorithms on Graphs</strong> &mdash; University of California San Diego</li>
+                                <li><strong>Unlocking AI for Everyone</strong> &mdash; Microsoft &amp; Skill India</li>
+                            </ul>
+                        </div>
+
+                        <div class="about-actions">
+                            <a href="{% static 'pdf/Ambika_Kumari_Resume.pdf' %}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <i class="fa-solid fa-file-pdf"></i> View Full Resume
+                            </a>
+                            <a href="#contact" class="btn btn-glass">
+                                <i class="fa-solid fa-handshake"></i> Hire Me
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
+        </section>
 
-            <form method="post" action="{% url 'contact' %}" class="contact-form">
-                {% csrf_token %}
-                <div class="form-group">
-                    <input type="text" name="name" placeholder="Enter Your Name" required>
-                    <i class="fa-solid fa-user form-icon"></i>
+        <!-- Experience Section -->
+        <section id="experience" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">02 / Journey</span>
+                    <h2>Professional Experience</h2>
+                    <p class="section-subtitle">Industry internships and structured full-stack &amp; AI/ML training</p>
                 </div>
-                <div class="form-group">
-                    <input type="email" name="email" placeholder="Enter Your Email" required>
-                    <i class="fa-solid fa-envelope form-icon"></i>
+
+                <div class="timeline">
+                    <article class="timeline-card glass-card reveal">
+                        <div class="timeline-header">
+                            <div>
+                                <h3>Intern (C&amp;IT Department &ndash; Computerization &amp; Automation)</h3>
+                                <p class="timeline-org"><i class="fa-solid fa-building"></i> SAIL / BSL</p>
+                            </div>
+                            <span class="timeline-date">May 2026 &ndash; June 2026</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>Developed a responsive web application for organizational asset management with structured Excel-to-database data import.</li>
+                            <li>Implemented secure user authentication with role-based access control (RBAC) for multi-user administrative workflows.</li>
+                            <li>Built interactive dashboards featuring charts, multi-criteria filtering, and PDF/Excel report export capabilities.</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-card glass-card reveal">
+                        <div class="timeline-header">
+                            <div>
+                                <h3>Python Full Stack Development Trainee</h3>
+                                <p class="timeline-org"><i class="fa-solid fa-laptop-code"></i> OCAC Training Centre</p>
+                            </div>
+                            <span class="timeline-date">July 2025 &ndash; April 2026</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>Completed structured full-stack development training using Python, Django, REST APIs, and SQLite databases.</li>
+                            <li>Built end-to-end web modules integrating backend routing, relational database schemas, and HTML/CSS templates.</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-card glass-card reveal">
+                        <div class="timeline-header">
+                            <div>
+                                <h3>AI / ML Internship Trainee</h3>
+                                <p class="timeline-org"><i class="fa-solid fa-brain"></i> PythonSoft LLP</p>
+                            </div>
+                            <span class="timeline-date">May 2025 &ndash; July 2025</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>Completed hands-on internship training in Artificial Intelligence and Machine Learning fundamentals using Python.</li>
+                            <li>Developed foundational ML and data analysis workflows, strengthening dataset handling and problem-solving skills.</li>
+                        </ul>
+                    </article>
+
+                    <article class="timeline-card glass-card reveal">
+                        <div class="timeline-header">
+                            <div>
+                                <h3>Python Full Stack Intern</h3>
+                                <p class="timeline-org"><i class="fa-solid fa-code-branch"></i> Internshala (OCAC Program)</p>
+                            </div>
+                            <span class="timeline-date">May 2025 &ndash; June 2025</span>
+                        </div>
+                        <ul class="timeline-points">
+                            <li>Trained in Django backend development, REST API integration, and SQLite database operations under the OCAC program.</li>
+                            <li>Applied full-stack web concepts combining Python server-side logic with structured HTML and CSS interfaces.</li>
+                        </ul>
+                    </article>
                 </div>
-                <div class="form-group">
-                    <input type="tel" name="number" placeholder="Enter Your Phone" required>
-                    <i class="fa-solid fa-phone form-icon"></i>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">03 / Capabilities</span>
+                    <h2>Technical Skills</h2>
+                    <p class="section-subtitle">Languages, backend frameworks, AI/ML foundations, and developer tools</p>
                 </div>
-                <div class="form-group">
-                    <textarea name="content" placeholder="Enter Your Message" required></textarea>
-                    <i class="fa-solid fa-comment form-icon"></i>
+
+                <div class="skills-grid">
+                    <div class="skills-bento glass-card reveal">
+                        <div class="stack-group">
+                            <h3><i class="fa-solid fa-terminal"></i> Programming Languages</h3>
+                            <div class="pill-cloud">
+                                <span class="tech-pill">Python</span>
+                                <span class="tech-pill">C</span>
+                                <span class="tech-pill">Java</span>
+                                <span class="tech-pill">JavaScript</span>
+                                <span class="tech-pill">SQL</span>
+                            </div>
+                        </div>
+
+                        <div class="stack-group">
+                            <h3><i class="fa-solid fa-server"></i> Web &amp; Backend Technologies</h3>
+                            <div class="pill-cloud">
+                                <span class="tech-pill">Django</span>
+                                <span class="tech-pill">REST APIs</span>
+                                <span class="tech-pill">React</span>
+                                <span class="tech-pill">HTML5</span>
+                                <span class="tech-pill">CSS3</span>
+                                <span class="tech-pill">SQLite</span>
+                            </div>
+                        </div>
+
+                        <div class="stack-group">
+                            <h3><i class="fa-solid fa-brain"></i> AI / ML &amp; Core CS</h3>
+                            <div class="pill-cloud">
+                                <span class="tech-pill">Machine Learning</span>
+                                <span class="tech-pill">Data Analysis</span>
+                                <span class="tech-pill">Data Structures &amp; Algorithms (Graphs)</span>
+                                <span class="tech-pill">Problem Solving</span>
+                            </div>
+                        </div>
+
+                        <div class="stack-group">
+                            <h3><i class="fa-solid fa-wrench"></i> Developer Tools</h3>
+                            <div class="pill-cloud">
+                                <span class="tech-pill">Git</span>
+                                <span class="tech-pill">GitHub</span>
+                                <span class="tech-pill">VS Code</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-bars glass-card reveal">
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span><i class="fa-brands fa-python"></i> Python &amp; Django Backend</span>
+                                <span class="skill-pct">90%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" data-width="90%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span><i class="fa-solid fa-database"></i> SQL, SQLite &amp; REST APIs</span>
+                                <span class="skill-pct">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" data-width="85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span><i class="fa-solid fa-diagram-project"></i> DSA (Graphs), Java &amp; C</span>
+                                <span class="skill-pct">85%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" data-width="85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span><i class="fa-solid fa-brain"></i> Machine Learning &amp; Data Analysis</span>
+                                <span class="skill-pct">82%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" data-width="82%"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span><i class="fa-brands fa-react"></i> HTML5, CSS3, JavaScript &amp; React</span>
+                                <span class="skill-pct">80%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress" data-width="80%"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <button type="submit" class="btn submit-btn">
-                    <i class="fa-solid fa-paper-plane"></i> Send Message
-                </button>
-            </form>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">04 / Selected Work</span>
+                    <h2>Projects</h2>
+                    <p class="section-subtitle">Full-stack Django web applications backed by relational SQLite databases</p>
+                </div>
+
+                <div class="projects-grid projects-grid--two">
+                    <article class="project-card glass-card reveal">
+                        <div class="project-top">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-list-check"></i>
+                            </div>
+                            <span class="project-tag">Django &middot; SQLite &middot; HTML/CSS</span>
+                        </div>
+                        <h3>Todo / Task Management Web App</h3>
+                        <ul class="project-bullets">
+                            <li>Developed a multi-user task management application featuring secure signup, login, logout, and session-based personalization.</li>
+                            <li>Implemented full CRUD task workflows and Django admin panel integration backed by a relational SQLite database.</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Django</span>
+                            <span class="tech-pill">SQLite</span>
+                            <span class="tech-pill">HTML / CSS</span>
+                        </div>
+                        <div class="project-actions">
+                            <button
+                                type="button"
+                                class="btn btn-glass btn-sm"
+                                data-project-modal
+                                data-title="Todo / Task Management Web App"
+                                data-category="Django, SQLite, HTML/CSS"
+                                data-description="A multi-user task management web application built with Django and SQLite featuring authenticated sessions and organized task workflows."
+                                data-highlights="Secure signup, login, logout, and session-based personalization|Full CRUD task workflows for creating, updating, and tracking tasks|Django admin panel integration backed by a relational SQLite database"
+                                data-stack="Python,Django,SQLite,HTML5,CSS3"
+                            >
+                                <i class="fa-solid fa-circle-info"></i> Details
+                            </button>
+                            <a href="https://github.com/Ambika-kumari-2004" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="project-card glass-card reveal">
+                        <div class="project-top">
+                            <div class="project-icon">
+                                <i class="fa-solid fa-wallet"></i>
+                            </div>
+                            <span class="project-tag">Django &middot; SQLite &middot; HTML/CSS</span>
+                        </div>
+                        <h3>Expense Tracker</h3>
+                        <ul class="project-bullets">
+                            <li>Built a full-stack personal finance web app supporting user authentication and isolated per-user dashboards.</li>
+                            <li>Implemented income and expense logging, automated balance calculation, and searchable transaction history in SQLite.</li>
+                        </ul>
+                        <div class="tech-stack">
+                            <span class="tech-pill">Python</span>
+                            <span class="tech-pill">Django</span>
+                            <span class="tech-pill">SQLite</span>
+                            <span class="tech-pill">HTML / CSS</span>
+                        </div>
+                        <div class="project-actions">
+                            <button
+                                type="button"
+                                class="btn btn-glass btn-sm"
+                                data-project-modal
+                                data-title="Expense Tracker"
+                                data-category="Django, SQLite, HTML/CSS"
+                                data-description="A full-stack personal finance web application built with Django and SQLite supporting authenticated users and isolated per-user dashboards."
+                                data-highlights="User authentication with isolated per-user financial dashboards|Income and expense logging with automated balance calculation|Searchable transaction history persisted in SQLite"
+                                data-stack="Python,Django,SQLite,HTML5,CSS3"
+                            >
+                                <i class="fa-solid fa-circle-info"></i> Details
+                            </button>
+                            <a href="https://github.com/Ambika-kumari-2004" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <i class="fa-brands fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-kicker">05 / Connect</span>
+                    <h2>Contact Me</h2>
+                    <p class="section-subtitle">Reach out for software internships, Django projects, or AI/ML collaborations</p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-info reveal">
+                        <div class="contact-item glass-card">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Email</h4>
+                                <a href="mailto:singhambika040@gmail.com">singhambika040@gmail.com</a>
+                                <button type="button" class="copy-chip" data-copy="singhambika040@gmail.com">
+                                    <i class="fa-regular fa-copy"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="contact-item glass-card">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Phone</h4>
+                                <a href="tel:+919334311934">+91 9334311934</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item glass-card">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Location</h4>
+                                <p>Bhubaneswar, Odisha</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item glass-card">
+                            <div class="contact-icon">
+                                <i class="fa-solid fa-share-nodes"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h4>Profiles</h4>
+                                <div class="inline-links">
+                                    <a href="https://www.linkedin.com/in/ambika-kumari-93500435b" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-brands fa-linkedin"></i> LinkedIn
+                                    </a>
+                                    <a href="https://github.com/Ambika-kumari-2004" target="_blank" rel="noopener noreferrer">
+                                        <i class="fa-brands fa-github"></i> GitHub
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form method="post" action="{% url 'contact' %}" class="contact-form glass-card reveal">
+                        {% csrf_token %}
+
+                        {% if messages %}
+                            <div class="form-alerts" aria-live="polite">
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags|default:'info' }}">
+                                        <span>
+                                            {% if 'success' in message.tags %}
+                                                <i class="fa-solid fa-circle-check"></i>
+                                            {% else %}
+                                                <i class="fa-solid fa-circle-exclamation"></i>
+                                            {% endif %}
+                                            {{ message }}
+                                        </span>
+                                        <button type="button" class="alert-close" aria-label="Dismiss alert">
+                                            <i class="fa-solid fa-xmark"></i>
+                                        </button>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-name">Your Name</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-user form-icon"></i>
+                                    <input
+                                        id="contact-name"
+                                        type="text"
+                                        name="name"
+                                        placeholder="Enter your name"
+                                        maxlength="40"
+                                        value="{{ form_data.name|default:'' }}"
+                                        required
+                                    >
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-phone">Phone Number</label>
+                                <div class="input-wrap">
+                                    <i class="fa-solid fa-phone form-icon"></i>
+                                    <input
+                                        id="contact-phone"
+                                        type="tel"
+                                        name="number"
+                                        placeholder="9334311934"
+                                        value="{{ form_data.number|default:'' }}"
+                                        required
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contact-email">Email Address</label>
+                            <div class="input-wrap">
+                                <i class="fa-solid fa-envelope form-icon"></i>
+                                <input
+                                    id="contact-email"
+                                    type="email"
+                                    name="email"
+                                    placeholder="you@example.com"
+                                    maxlength="40"
+                                    value="{{ form_data.email|default:'' }}"
+                                    required
+                                >
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="label-row">
+                                <label for="contact-message">Message</label>
+                                <span id="char-count" class="char-count">0 / 400</span>
+                            </div>
+                            <div class="input-wrap textarea-wrap">
+                                <i class="fa-solid fa-comment form-icon"></i>
+                                <textarea
+                                    id="contact-message"
+                                    name="content"
+                                    placeholder="Tell me about your project, internship, or role..."
+                                    maxlength="400"
+                                    required
+                                >{{ form_data.content|default:'' }}</textarea>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            <i class="fa-solid fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Project Case Study Modal -->
+    <div id="project-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-card glass-card">
+            <button id="modal-close" class="modal-close" type="button" aria-label="Close project details">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <span id="modal-category" class="project-tag"></span>
+            <h3 id="modal-title"></h3>
+            <p id="modal-description" class="modal-desc"></p>
+            <h4 class="modal-subheading">Key Highlights</h4>
+            <ul id="modal-highlights" class="modal-list"></ul>
+            <h4 class="modal-subheading">Tech Stack</h4>
+            <div id="modal-stack" class="tech-stack"></div>
         </div>
-    </section>
+    </div>
+
+    <!-- Back to top -->
+    <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
 
     <!-- Footer -->
     <footer id="footer">
-        <div class="footer-content">
-            <div class="footer-nav">
-                <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#skills">Skills</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                </ul>
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="brand-mark">AK</span>
+                <div>
+                    <strong>Ambika Kumari</strong>
+                    <p>B.Tech CSE (AI) &middot; GITA, Bhubaneswar</p>
+                </div>
             </div>
+            <ul class="footer-nav">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
             <div class="footer-socials">
-                <ul class="socials">
-                    <li><a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a></li>
-                    <li><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
-                    <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
-                </ul>
+                <a href="https://www.linkedin.com/in/ambika-kumari-93500435b" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://github.com/Ambika-kumari-2004" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="mailto:singhambika040@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+                <a href="{% static 'pdf/Ambika_Kumari_Resume.pdf' %}" target="_blank" rel="noopener noreferrer" aria-label="Resume"><i class="fa-solid fa-file-pdf"></i></a>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2024 All Rights Reserved - <span>Ambika Kumari</span></p>
+            <p>&copy; 2026 Ambika Kumari. Built with Django &amp; Editorial Dark Glassmorphism.</p>
         </div>
     </footer>
+
+    <script src="{% static 'js/main.js' %}"></script>
 </body>
 </html>
