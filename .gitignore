@@ -1,4 +1,5 @@
 __pycache__/
 *.py[cod]
 *.sqlite3-journal
+staticfiles/
 .DS_Store
